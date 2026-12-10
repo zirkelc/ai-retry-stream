@@ -1,0 +1,69 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": null,
+  "categories": {},
+  "rules": {
+    // Array<T> and ReadonlyArray<T>, never T[]
+    "typescript/array-type": ["error", { "default": "generic" }]
+  },
+  "overrides": [
+    {
+      "files": ["test/**", "**/__tests__/**", "**/*.test.{ts,tsx,mts,cts,js,jsx,mjs,cjs}"],
+      "plugins": ["vitest"],
+      "rules": {
+        "vitest/no-restricted-matchers": [
+          "error",
+          {
+            "toHaveLength": "Use `expect(items.length).toBe(n)`.",
+            "not.toHaveLength": "Use `expect(items.length).not.toBe(n)`.",
+            "resolves.toHaveLength": "Await the value, then use `expect(items.length).toBe(n)`.",
+            "toHaveBeenCalledWith": "Read `mockedFn.mock.calls[0]` and assert it with `toEqual`.",
+            "toHaveBeenLastCalledWith": "Read `mockedFn.mock.calls.at(-1)` and assert it with `toEqual`.",
+            "toHaveBeenNthCalledWith": "Read `mockedFn.mock.calls[n]` and assert it with `toEqual`.",
+            "toHaveBeenCalledExactlyOnceWith": "Assert `mockedFn.mock.calls.length` with `toBe(1)`, then read `mockedFn.mock.calls[0]` and assert it with `toEqual`."
+          }
+        ],
+        // The autofix changes aliases such as `toBeCalledWith` to the canonical names, which the matcher rule then reports
+        "vitest/no-alias-methods": "error",
+        "vitest/prefer-import-in-mock": "error",
+        "vitest/hoisted-apis-on-top": "error",
+        "vitest/valid-title": "error",
+        "vitest/no-disabled-tests": "error"
+      }
+    }
+  ],
+  "settings": {
+    "jsx-a11y": {
+      "polymorphicPropName": null,
+      "components": {},
+      "attributes": {}
+    },
+    "next": {
+      "rootDir": []
+    },
+    "react": {
+      "formComponents": [],
+      "linkComponents": [],
+      "version": null,
+      "componentWrapperFunctions": []
+    },
+    "jsdoc": {
+      "ignorePrivate": false,
+      "ignoreInternal": false,
+      "ignoreReplacesDocs": true,
+      "overrideReplacesDocs": true,
+      "augmentsExtendsReplacesDocs": false,
+      "implementsReplacesDocs": false,
+      "exemptDestructuredRootsFromChecks": false,
+      "tagNamePreference": {}
+    },
+    "vitest": {
+      "typecheck": false
+    }
+  },
+  "env": {
+    "builtin": true
+  },
+  "globals": {},
+  "ignorePatterns": []
+}
