@@ -1,6 +1,6 @@
-# TypeScript Single Package Project Template
+# ai-retry-stream
 
-This template provides an opinionated setup for a single package TypeScript project.
+Step-level retries and provider fallbacks for `streamText` of the AI SDK, built on [ai-retry](https://github.com/zirkelc/ai-retry).
 
 ## 🚀 Features
 

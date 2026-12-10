@@ -1,13 +1,13 @@
 {
-  "name": "PACKAGE",
+  "name": "ai-retry-stream",
   "version": "1.0.0",
-  "description": "DESCRIPTION",
+  "description": "Step-level retries and provider fallbacks for streamText of the AI SDK, built on ai-retry",
   "keywords": [],
-  "license": "LICENSE",
-  "author": "AUTHOR",
+  "license": "MIT",
+  "author": "Chris Cook",
   "repository": {
     "type": "git",
-    "url": "https://github.com/USERNAME/REPO"
+    "url": "https://github.com/zirkelc/ai-retry-stream"
   },
   "files": [
     "dist"
